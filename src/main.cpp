@@ -45,14 +45,6 @@ int main(int argc, char* argv[]) {
 
     try {
         boost::asio::io_context io_context{};
-
-        // TODO: Implement automatic route registration to eliminate manual endpoint registration.
-        // Router::getInstance().addRoute(http::verb::get, "/api/info", infoHandler);
-        // Router::getInstance().addRoute(http::verb::get, "/api/healthz", healthzHandler);
-        // Router::getInstance().addRoute(http::verb::get, "/api/manifest", manifestHandler);
-        // Router::getInstance().addRoute(http::verb::post, "/api/download", downloadHandler);
-        // Router::getInstance().addRoute(http::verb::get, "/api/reload", reloadHandler);
-
         Server server(io_context, port);
 
         std::cout << "Server is running on port (:" << port << ")" << std::endl;
