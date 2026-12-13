@@ -1,5 +1,7 @@
 #include "rules.h"
 
+#include "utils/logger.h"
+
 #include <iostream>
 #include <fstream>
 
@@ -14,10 +16,11 @@ void Rules::loadRules(const std::string& filename) {
 
     std::ifstream rulesFile(filename);
     if (!rulesFile.is_open()) {
-        std::cerr << "Could not open rules file: " << filename << std::endl;
+        Logger::getInstance().error(std::format("Could not open rules file: {}", filename));
         return;
     }
 
+    Logger::getInstance().info(std::format("Loading rules from file: {}", filename));
     rulesData = nlohmann::json::parse(rulesFile);
 }
 
@@ -27,6 +30,7 @@ Rules& Rules::getInstance() {
 }
 
 void Rules::reload() {
+    Logger::getInstance().info("Reloading rules...");
     loadRules(DEFAULT_RULES_FILE);
 }
 

@@ -15,24 +15,26 @@ private:
 
 public:
     static Config& getInstance();
+    void validate() const;
     void reload();
+
     uint32_t getChunkSize() const;
+    bool isSynchronizationEnabled() const;
 
     bool has(const std::string& key) const;
 
     template<typename Type>
     Type get(const std::string& key) const {
         const auto keys = splitKey(key);
-        YAML::Node current = YAML::Clone(configData);
+        YAML::Node current = configData;
 
         for (const std::string& _key : keys) {
             if (!current.IsMap() || !current[_key]) {
                 return Type{};
             }
-            
-            current = current[_key];
-        }
 
+            current.reset(current[_key]);
+        }
         return current.as<Type>();
     }
 };
