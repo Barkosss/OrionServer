@@ -1,9 +1,12 @@
 server:
-  host: 192.168.1.109
-  port: 54322
+    host: 192.168.1.109
+    port: 54322
+
+synchronization:
+    enabled: true
 
 mods:
-  directory: "./test_server/mods"
+    directory: "./test_server/mods"
 
 update:
-  chunk_size: 1048576 # The permissible range is 0 - 4294967295 bytes (default: 1048576 bytes = 1MB)
+    chunk_size: 1048576 # The permissible range is 0 - 4294967295 bytes (default: 1048576 bytes = 1MB)

@@ -11,6 +11,7 @@ Release/
 x64/
 build/
 example_client/*/build
+.cache
 
 # Compiled binaries
 *.exe
@@ -38,6 +39,7 @@ _deps
 CMakeUserPresets.json
 
 test_server
+logs
 .venv
 
 # Example client: Python
