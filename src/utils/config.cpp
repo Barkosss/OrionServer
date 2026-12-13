@@ -1,6 +1,6 @@
-#include "config.h"
+#include "config.hpp"
 
-#include "utils/logger.h"
+#include "utils/logger.hpp"
 
 #include <iostream>
 #include <filesystem>

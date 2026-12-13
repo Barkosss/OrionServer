@@ -1,8 +1,8 @@
-#include "downloadHandler.h"
+#include "downloadHandler.hpp"
 
-#include "../utils/config.h"
-#include "../utils/logger.h"
-#include "../utils/validation.h"
+#include "../utils/config.hpp"
+#include "../utils/logger.hpp"
+#include "../utils/validation.hpp"
 #include "../server/routeRegistrar.hpp"
 
 #include <span>

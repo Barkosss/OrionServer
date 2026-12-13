@@ -1,7 +1,7 @@
 #pragma once
 
-#include "transferResult.h"
-#include "transferRequest.h"
+#include "transferResult.hpp"
+#include "transferRequest.hpp"
 
 class TransferService {
 public:

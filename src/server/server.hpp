@@ -1,6 +1,6 @@
 #pragma once
 
-#include "server/router.h"
+#include "server/router.hpp"
 #include <boost/asio.hpp>
 
 namespace http = boost::beast::http;

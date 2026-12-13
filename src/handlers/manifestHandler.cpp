@@ -1,8 +1,8 @@
-#include "manifestHandler.h"
+#include "manifestHandler.hpp"
 
-#include "utils/rules.h"
-#include "utils/logger.h"
-#include "utils/config.h"
+#include "utils/rules.hpp"
+#include "utils/logger.hpp"
+#include "utils/config.hpp"
 #include "../server/routeRegistrar.hpp"
 
 #include <iostream>

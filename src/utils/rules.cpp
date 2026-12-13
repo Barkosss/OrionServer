@@ -1,6 +1,6 @@
-#include "rules.h"
+#include "rules.hpp"
 
-#include "utils/logger.h"
+#include "utils/logger.hpp"
 
 #include <iostream>
 #include <fstream>

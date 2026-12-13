@@ -1,8 +1,8 @@
-#include "reloadHandler.h"
+#include "reloadHandler.hpp"
 
-#include "utils/rules.h"
-#include "utils/config.h"
-#include "utils/logger.h"
+#include "utils/rules.hpp"
+#include "utils/config.hpp"
+#include "utils/logger.hpp"
 #include "../server/routeRegistrar.hpp"
 
 namespace {

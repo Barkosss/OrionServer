@@ -1,6 +1,6 @@
-#include "server.h"
+#include "server.hpp"
 
-#include "utils/logger.h"
+#include "utils/logger.hpp"
 
 #include <iostream>
 #include <boost/url.hpp>

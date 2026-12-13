@@ -1,17 +1,17 @@
 #include <iostream>
 #include <functional>
 
-#include "utils/config.h"
-#include "utils/logger.h"
+#include "utils/config.hpp"
+#include "utils/logger.hpp"
 
-#include "server/router.h"
-#include "server/server.h"
+#include "server/router.hpp"
+#include "server/server.hpp"
 
-#include "handlers/infoHandler.h"
-#include "handlers/healthzHandler.h"
-#include "handlers/manifestHandler.h"
-#include "handlers/downloadHandler.h"
-#include "handlers/reloadHandler.h"
+#include "handlers/infoHandler.hpp"
+#include "handlers/healthzHandler.hpp"
+#include "handlers/manifestHandler.hpp"
+#include "handlers/downloadHandler.hpp"
+#include "handlers/reloadHandler.hpp"
 
 using boost::asio::ip::tcp;
 

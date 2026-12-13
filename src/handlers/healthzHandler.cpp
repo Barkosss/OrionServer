@@ -1,7 +1,7 @@
-#include "healthzHandler.h"
+#include "healthzHandler.hpp"
 
-#include "../core/version.h"
-#include "../utils/logger.h"
+#include "../core/version.hpp"
+#include "../utils/logger.hpp"
 #include "../server/routeRegistrar.hpp"
 
 #include <nlohmann/json.hpp>
