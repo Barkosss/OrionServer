@@ -2,14 +2,15 @@
 #include <functional>
 
 #include "utils/config.h"
+#include "utils/logger.h"
 
 #include "server/router.h"
 #include "server/server.h"
 
+#include "handlers/infoHandler.h"
 #include "handlers/healthzHandler.h"
 #include "handlers/manifestHandler.h"
 #include "handlers/downloadHandler.h"
-#include "handlers/checkHandler.h"
 #include "handlers/reloadHandler.h"
 
 using boost::asio::ip::tcp;
@@ -26,6 +27,13 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    try {
+        Config::getInstance().validate();
+    } catch (const std::exception& ex) {
+        std::cerr << "Failed to start OrionServer: " << ex.what() << std::endl;
+        return EXIT_FAILURE;
+    }
+
     if (!port && Config::getInstance().has("server.port")) {
         port = Config::getInstance().get<uint16_t>("server.port");
     }
@@ -38,15 +46,17 @@ int main(int argc, char* argv[]) {
     try {
         boost::asio::io_context io_context{};
 
-        Router::getInstance().addRoute(http::verb::get, "/api/healthz", healthzHandler);
-        Router::getInstance().addRoute(http::verb::get, "/api/manifest", manifestHandler);
-        Router::getInstance().addRoute(http::verb::post, "/api/download", downloadHandler); // TODO
-        Router::getInstance().addRoute(http::verb::post, "/api/check", checkHandler); // TODO
-        Router::getInstance().addRoute(http::verb::get, "/api/reload", reloadHandler);
+        // TODO: Implement automatic route registration to eliminate manual endpoint registration.
+        // Router::getInstance().addRoute(http::verb::get, "/api/info", infoHandler);
+        // Router::getInstance().addRoute(http::verb::get, "/api/healthz", healthzHandler);
+        // Router::getInstance().addRoute(http::verb::get, "/api/manifest", manifestHandler);
+        // Router::getInstance().addRoute(http::verb::post, "/api/download", downloadHandler);
+        // Router::getInstance().addRoute(http::verb::get, "/api/reload", reloadHandler);
 
         Server server(io_context, port);
 
         std::cout << "Server is running on port (:" << port << ")" << std::endl;
+        Logger::getInstance().info("Server is running on port");
         io_context.run();
 
     } catch (const std::exception& ex) {

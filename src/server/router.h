@@ -1,6 +1,8 @@
 #pragma once
 
 #include <map>
+#include <iostream>
+#include <functional>
 #include <boost/beast/core.hpp>
 #include <boost/beast/http.hpp>
 
@@ -18,6 +20,5 @@ public:
     static Router& getInstance();
 
     void addRoute(http::verb verb, std::string path, Handler handler);
-    const Handler& getHandler(http::verb verb, std::string& path);
-    bool hasRoute(http::verb verb, std::string& path);
+    const Handler* getHandler(http::verb verb, std::string& path) const;
 };

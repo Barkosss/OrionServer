@@ -1,6 +1,8 @@
 #include "router.h"
 
-#include <iostream>
+#include "utils/logger.h"
+
+#include <optional>
 
 Router& Router::getInstance() {
     static Router instance;
@@ -13,34 +15,26 @@ void Router::addRoute(http::verb verb, std::string path, Handler handler) {
     }
 
     if (routes[verb].find(path) != routes[verb].end()) {
-        std::cerr << "Warning: The path " << path << " is duplicate with verb " << verb << std::endl;
+        Logger::getInstance().warning(std::format("The path {} is duplicate with verb {}", path, to_string(verb)));
         return;
     }
 
-    std::cout << "Adding route: " << path << " with verb " << verb << std::endl;
+    Logger::getInstance().info(std::format("Adding route: {} with verb {}", path, to_string(verb)));
     routes[verb][path] = handler;
 }
 
-const Handler& Router::getHandler(http::verb verb, std::string& path) {
-    if (routes.find(verb) == routes.end()) {
-        return {};
+const Handler* Router::getHandler(http::verb verb, std::string& path) const {
+    // http::verb, std::map<std::string, Handler>
+    const auto verbIt = routes.find(verb);
+    if (verbIt == routes.end()) {
+        return nullptr;
     }
 
-    if (routes[verb].find(path) == routes[verb].end()) {
-        return {};
+    // <std::string, Handler>
+    const auto routeIt = verbIt->second.find(path);
+    if (routeIt == verbIt->second.end()) {
+        return nullptr;
     }
 
-    return routes[verb][path];
-}
-
-bool Router::hasRoute(http::verb verb, std::string& path) {
-    if (routes.find(verb) == routes.end()) {
-        return false;
-    }
-
-    if (routes[verb].find(path) == routes[verb].end()) {
-        return false;
-    }
-
-    return true;
+    return &routeIt->second;
 }

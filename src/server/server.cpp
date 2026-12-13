@@ -1,5 +1,7 @@
 #include "server.h"
 
+#include "utils/logger.h"
+
 #include <iostream>
 #include <boost/url.hpp>
 #include <boost/beast/core.hpp>
@@ -18,8 +20,11 @@ void Server::do_accept() {
 
                 http::response<http::string_body> res;
 
+                Logger::getInstance().debug(std::format("Incoming request: {} {}", req.method_string(), req.target()));
                 handler(req, res);
+                Logger::getInstance().debug(std::format("Response: {} {}", res.result_int(), res.reason()));
 
+                Logger::getInstance().info(std::format("Request: {} {}, Response: {} {}", req.method_string(), req.target(), res.result_int(), res.reason()));
                 http::write(socket, res);
             }
 
@@ -31,14 +36,17 @@ void Server::do_accept() {
 void Server::handler(const Request& request, Response& response) {
     boost::urls::url_view parsed_url(request.target());
     auto path = parsed_url.path();
+
+    const Handler* handler = Router::getInstance().getHandler(request.method(), path);
     
-    if (!Router::getInstance().hasRoute(request.method(), path)) {
-        response.result(http::status::not_implemented);
+    if (!handler) {
+        response.result(http::status::not_found);
         response.set(http::field::content_type, "text/plain");
-        response.body() = "Handler is not implemented yet.";
+        response.body() = "Handler is not found.\n";
         response.prepare_payload();
         return;
     }
 
-    Router::getInstance().getHandler(request.method(), path)(request, response);
+    Logger::getInstance().info(std::format("Handling request: {} {}", request.method_string(), path));
+    (*handler)(request, response);
 }
